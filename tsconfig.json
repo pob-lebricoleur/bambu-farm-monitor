@@ -1,0 +1,21 @@
+{
+	"compilerOptions": {
+		"outDir": "./www/dist/",
+		"moduleResolution": "node",
+		"noImplicitAny": false,
+		"sourceMap": true,
+		"strictNullChecks": true,
+		"module": "es6",
+		"target": "es6",
+		"lib": [
+			"webworker",
+			"dom",
+			"es6"
+		],
+		"typeRoots": [
+			"./node_modules/@types",
+			"./js/typings.d.ts",
+			"./js/global.d.ts"
+		]
+	}
+}
