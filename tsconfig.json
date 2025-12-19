@@ -1,21 +1,26 @@
 {
 	"compilerOptions": {
-		"outDir": "./www/dist/",
-		"moduleResolution": "node",
-		"noImplicitAny": false,
-		"sourceMap": true,
-		"strictNullChecks": true,
-		"module": "es6",
-		"target": "es6",
-		"lib": [
-			"webworker",
-			"dom",
-			"es6"
-		],
-		"typeRoots": [
-			"./node_modules/@types",
-			"./js/typings.d.ts",
-			"./js/global.d.ts"
-		]
-	}
+		"target": "ES2022",
+		"useDefineForClassFields": true,
+		"module": "ESNext",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"types": ["vite/client"],
+		"skipLibCheck": true,
+
+		/* Bundler mode */
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"moduleDetection": "force",
+		"noEmit": true,
+
+		/* Linting */
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"erasableSyntaxOnly": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true
+	},
+	"include": ["www"]
 }
