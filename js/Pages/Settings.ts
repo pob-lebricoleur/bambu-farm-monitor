@@ -1,18 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings - Bambu Labs Farm Monitor</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="settings.css">
-</head>
-<body>
-    <div class="container">
+import Page from "./Page";
+
+export default class Settings extends Page {
+	path = '/settings';
+
+	render() {
+		this.container.innerHTML = `
+			<div class="container">
         <header>
             <h1>⚙️ Printer Configuration</h1>
             <div class="header-actions">
-                <button onclick="window.location.href='/'" class="btn btn-secondary">← Back to Cameras</button>
+            	<a href="/" class="btn btn-secondary" data-navigo>← Back to Cameras</a>
             </div>
         </header>
 
@@ -47,7 +44,6 @@
             <p>Bambu Labs Farm Monitor v2.0</p>
         </footer>
     </div>
-
-    <script src="settings.js"></script>
-</body>
-</html>
+		`;
+	}
+}
