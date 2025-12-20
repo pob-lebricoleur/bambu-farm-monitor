@@ -1,0 +1,14 @@
+.progress-bar {
+	flex: 1;
+	height: 8px;
+	background: #282e39;
+	border-radius: 9999px;
+	overflow: hidden;
+}
+
+.progress-fill {
+	height: 100%;
+	background: #135bec;
+	border-radius: 9999px;
+	transition: width 0.5s ease;
+}

@@ -1,0 +1,29 @@
+$sizes: (
+		xs: 0.25rem,
+		sm: 0.5rem,
+		md: 1rem,
+		lg: 2rem,
+		xl: 4rem
+);
+
+@each $size, $length in $sizes {
+	.m-#{$size} {
+		margin: $length;
+	}
+
+	.mt-#{$size} {
+		margin-top: $length;
+	}
+
+	.mb-#{$size} {
+		margin-bottom: $length;
+	}
+
+	.ml-#{$size} {
+		margin-left: $length;
+	}
+
+	.mr-#{$size} {
+		margin-right: $length;
+	}
+}
