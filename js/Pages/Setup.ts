@@ -1,4 +1,5 @@
 import Page from "./Page";
+import template from '../../templates/setup.hbs';
 
 export default class Setup extends Page {
 	path = '/setup';
@@ -14,112 +15,14 @@ export default class Setup extends Page {
 		}
 	};
 
-	constructor() {
-		super();
-	}
-
-	protected configure() {
-		this.currentStep = 1;
-		this.printerCount = 4;
-		this.maxSteps = 3;
-	}
-
 	protected render() {
-		this.container.innerHTML = `
-			<div class="setup-container">
-        <div class="setup-header">
-            <h1>Welcome to Bambu Farm Monitor</h1>
-            <p>Let's get your printers configured</p>
-        </div>
-
-        <div class="step-indicator">
-            <div class="step active" data-step="1">
-                <div class="step-number">1</div>
-                <span>Printers</span>
-            </div>
-            <div class="step" data-step="2">
-                <div class="step-number">2</div>
-                <span>Configure</span>
-            </div>
-            <div class="step" data-step="3">
-                <div class="step-number">3</div>
-                <span>Complete</span>
-            </div>
-        </div>
-
-        <div class="wizard-content">
-            <!-- Step 1: Select number of printers -->
-            <div class="wizard-step active" data-step="1">
-                <div class="help-text">
-                    <h4>How many printers do you have?</h4>
-                    <p>Select the number of Bambu Labs printers you want to monitor (1-4)</p>
-                </div>
-
-                <div class="printer-count-selector">
-                    <div class="count-option" data-count="1">
-                        <div class="count-number">1</div>
-                        <div>Printer</div>
-                    </div>
-                    <div class="count-option" data-count="2">
-                        <div class="count-number">2</div>
-                        <div>Printers</div>
-                    </div>
-                    <div class="count-option" data-count="3">
-                        <div class="count-number">3</div>
-                        <div>Printers</div>
-                    </div>
-                    <div class="count-option selected" data-count="4">
-                        <div class="count-number">4</div>
-                        <div>Printers</div>
-                    </div>
-                </div>
-
-                <div class="import-option">
-                    <p>Or import an existing configuration:</p>
-                    <button class="btn btn-secondary" onclick="document.getElementById('setup-import-file').click()">📤 Import Configuration File</button>
-                    <input type="file" id="setup-import-file" accept=".json" style="display: none">
-                    <div id="import-status" class="import-status"></div>
-                </div>
-            </div>
-
-            <!-- Step 2: Configure printers -->
-            <div class="wizard-step" data-step="2">
-                <div class="help-text">
-                    <h4>Finding Your Printer Information</h4>
-                    <ul>
-                        <li><strong>IP Address:</strong> Check your printer's screen or router's DHCP table</li>
-                        <li><strong>Access Code:</strong> Printer Settings → Network → LAN Mode MQTT (8-digit code)</li>
-                        <li><strong>Serial Number:</strong> Printer Settings → Device → Device Info (starts with 01P)</li>
-                    </ul>
-                </div>
-
-                <div class="printer-forms" id="printer-forms"></div>
-            </div>
-
-            <!-- Step 3: Completion -->
-            <div class="wizard-step" data-step="3">
-                <div class="completion-message">
-                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="50" cy="50" r="45" stroke="#66bb6a" stroke-width="5"/>
-                        <path d="M30 50 L45 65 L70 35" stroke="#66bb6a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <h2>Setup Complete!</h2>
-                    <p>Your printers have been configured successfully.</p>
-                    <p>Redirecting to dashboard...</p>
-                    <div class="spinner" style="margin-top: 20px;"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="wizard-actions">
-            <button class="btn btn-secondary" id="btn-back" style="visibility: hidden;">Back</button>
-            <button class="btn btn-primary" id="btn-next">Next</button>
-        </div>
-    </div>
-		`;
+		this.container.innerHTML = template({});
 	}
 
 	protected initialize() {
+		this.currentStep = 1;
+		this.maxSteps = this.container.querySelectorAll<HTMLElement>('.wizard-step').length;
+
 		this.components.buttons.previous = this.container.querySelector<HTMLButtonElement>('#btn-back');
 		this.components.buttons.next = this.container.querySelector<HTMLButtonElement>('#btn-next');
 

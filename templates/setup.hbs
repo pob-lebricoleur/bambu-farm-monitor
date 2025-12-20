@@ -1,0 +1,77 @@
+<div class="onboarding">
+    <div class="onboarding__progression">
+        <div class="onboarding__current_step">
+            <div class="flex items-center justify-between mb-xs">
+                <span class="onboarding__current_step__indicator">Step 1 on 3</span>
+                <p class="onboarding__current_step__title">Printers configuration</p>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 33%"></div>
+            </div>
+        </div>
+
+        <div class="onboarding__header">
+            <h1 class="onboarding__header__title">Connect your first printer</h1>
+            <p class="onboarding__header__subtitle">Configure access to your first machine to enable real-time
+                monitoring and remote control.</p>
+        </div>
+    </div>
+
+    <div class="onboarding__content">
+        <div class="onboarding__form mr-lg">
+            <div class="mb-lg">
+                {{>input label="Name" name="printer_name" placeholder="BambuLab P1S"}}
+            </div>
+            <div class="mb-lg">
+                {{>input label="IP Address" name="printer_ip" placeholder="192.168.1.50"}}
+
+            </div>
+            <div class="mb-lg">
+                {{>input label="Access Code" name="printer_code" placeholder="0000000"}}
+                <p>Required for ...</p>
+            </div>
+            <div class="mb-lg">
+                {{>input label="Serial Number" name="printer_serial" placeholder="0PXXX"}}
+                <p>Required for ...</p>
+            </div>
+
+            <div>
+                <button type="button" class="button -primary -full-width">Add printer <i class="ri-arrow-right-line"></i></button>
+            </div>
+        </div>
+        <div class="onboarding__help">
+            <div>
+                <div class="onboarding__help__header flex items-center">
+                    <span><i class="ri-question-fill ri-2x"></i></span>
+                    <h2 class="onboarding__help__title">Where to find this information?</h2>
+                </div>
+                <div class="onboarding__help__items flex flex-col justify-evenly">
+                    <div class="onboarding__help__item">
+                        <h3 class="onboarding__help__item__title">IP Address</h3>
+                        <p class="onboarding__help__item__description">You can find the MTQQ Access Code on your BambuLab printer : Settings > LAN > Access Code</p>
+                    </div>
+
+                    <div class="onboarding__help__item">
+                        <h3 class="onboarding__help__item__title">Access code</h3>
+                        <p class="onboarding__help__item__description">You can find the MTQQ Access Code on your BambuLab printer : Settings > LAN > Access Code</p>
+                    </div>
+
+                    <div class="onboarding__help__item">
+                        <h3 class="onboarding__help__item__title">Serial Number</h3>
+                        <p class="onboarding__help__item__description">You can find the Serial Number on your BambuLab printer : Settings > Printer > Serial</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="flex flex-col align-center">
+                    <a href="/"><i class="ri-book-open-fill"></i> See complete guide</a>
+                </div>
+            </div>
+            <div class="onboarding__help__security mt-md">
+                <span><i class="ri-lock-fill ri-xl"></i></span>
+                <p>Your credentials are encrypted locally and never leave your network.</p>
+            </div>
+        </div>
+    </div>
+</div>

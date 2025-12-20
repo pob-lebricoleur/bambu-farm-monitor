@@ -1,4 +1,5 @@
 import Application from "../Application";
+import Handlebars from 'handlebars/runtime'
 
 export default abstract class Page {
 	protected _paths: string[] = [];
@@ -15,7 +16,7 @@ export default abstract class Page {
 	}
 
 	constructor() {
-		this.container = document.body;
+		this.container = document.querySelector('main') as HTMLElement;
 	}
 
 	setApplication(application: Application) {
@@ -31,7 +32,7 @@ export default abstract class Page {
 	}
 
 	protected configure() {
-
+		this.registerPartials();
 	}
 
 	protected render() {
@@ -42,7 +43,25 @@ export default abstract class Page {
 		// Initialize function is triggered after the page is rendered
 	}
 
-	protected addEventListeners(){
+	protected addEventListeners() {
 
+	}
+
+	protected registerPartials() {
+		const partials = import.meta.glob('../../templates/partials/*.hbs', {
+			eager: true,
+		})
+
+		Object.entries(partials).forEach(([path, mod]) => {
+			const name = path
+				.split('/')
+				.pop()!
+				.replace(/\.hbs$/, '')
+
+			Handlebars.registerPartial(
+				name,
+				(mod as { default: Handlebars.TemplateDelegate }).default
+			)
+		});
 	}
 }
