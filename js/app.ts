@@ -1,4 +1,6 @@
 import '../styles/index.scss';
+import 'remixicon/fonts/remixicon.css';
+
 import Application from "./Application";
 import Home from "./Pages/Home";
 import Settings from "./Pages/Settings";

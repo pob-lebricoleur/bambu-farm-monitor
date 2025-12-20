@@ -1,6 +1,7 @@
-import { defineConfig } from 'vite'
+import {defineConfig} from 'vite'
 import path from 'path'
-import { fileURLToPath } from 'url'
+import {fileURLToPath} from 'url'
+import Handlebars from "handlebars";
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename);
@@ -21,4 +22,24 @@ export default defineConfig({
 			'@styles': path.resolve(__dirname, 'styles'),
 		},
 	},
+	plugins: [
+		{
+			name: 'vite-handlebars-raw',
+			transform(code, id) {
+				if (!id.endsWith('.hbs')) {
+					return
+				}
+
+				const compiled = Handlebars.precompile(code)
+
+				return {
+					code: `
+						import Handlebars from 'handlebars/runtime';
+						export default Handlebars.template(${compiled});
+				    `,
+					map: null
+				}
+			}
+		}
+	]
 })
